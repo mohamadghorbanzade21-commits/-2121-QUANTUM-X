@@ -8,8 +8,7 @@ on:
       - 'index.html'
       - 'AndroidManifest.xml'
       - 'MainActivity.java'
-      - 'build.gradle'
-      - 'settings.gradle'
+      - 'styles.xml'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -20,53 +19,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup JDK
-        uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Create Android project
+      - name: Prepare Android project
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/java/com/quantumx/app
           mkdir -p app/src/main/res/values
 
           cp index.html app/src/main/assets/index.html
-          cp icon-192.png app/src/main/assets/icon-192.png
-          cp icon-512.png app/src/main/assets/icon-512.png
-
           cp AndroidManifest.xml app/src/main/AndroidManifest.xml
           cp MainActivity.java app/src/main/java/com/quantumx/app/MainActivity.java
           cp styles.xml app/src/main/res/values/styles.xml
-
-          cat > app/build.gradle <<'EOF'
-          plugins {
-              id 'com.android.application'
-          }
-
-          android {
-              namespace 'com.quantumx.app'
-              compileSdk 35
-
-              defaultConfig {
-                  applicationId 'com.quantumx.app'
-                  minSdk 23
-                  targetSdk 35
-                  versionCode 1
-                  versionName '1.0'
-              }
-          }
-          EOF
-
-          cat > app/src/main/res/values/strings.xml <<'EOF'
-          <resources>
-              <string name="app_name">2121 QUANTUM X</string>
-          </resources>
-          EOF
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -93,9 +61,33 @@ jobs:
           }
           EOF
 
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+          }
+
+          android {
+              namespace 'com.quantumx.app'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'com.quantumx.app'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          EOF
+
+          cat > app/src/main/res/values/strings.xml <<'EOF'
+          <resources>
+              <string name="app_name">2121 QUANTUM X</string>
+          </resources>
+          EOF
+
       - name: Build APK
-        run: |
-          gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
