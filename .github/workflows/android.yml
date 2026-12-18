@@ -29,7 +29,8 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/java/com/quantumx/app
-          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/valuesmkdir -p app/src/main/res/drawable
+cp icon-192.png app/src/main/res/drawable/qx_icon.png
 
           cp index.html app/src/main/assets/index.html
           cp AndroidManifest.xml app/src/main/AndroidManifest.xml
